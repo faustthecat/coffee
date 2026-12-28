@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17211d">
+  <meta name="description" content="Osobní kávový asistent pro tvoje vybavení a Timemore Chestnut C3S Max.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Coffee Companion</title>
+  <style>
+    :root{color-scheme:dark;--bg:#111815;--panel:#1a2420;--panel2:#222e28;--line:#34443b;--text:#f2eee5;--muted:#a9b5aa;--accent:#d4a875;--accent2:#f0c995;--green:#9eb8a2;--danger:#e6a18b;--radius:20px}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 85% -10%,#304238 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .app{max-width:760px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 18px calc(34px + env(safe-area-inset-bottom))}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#d9b487,#8e6746);display:grid;place-items:center;color:#18211c;font-size:23px;box-shadow:0 8px 24px #0005}.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--accent);font-weight:800}.brand h1{font:600 21px/1.1 Georgia,serif;margin:3px 0 0}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 10px;color:var(--muted);font-size:11px}
+    .intro{margin:0 0 22px}.intro h2{font:500 clamp(29px,7vw,39px)/1.08 Georgia,serif;margin:0 0 9px;letter-spacing:-.03em}.intro p{margin:0;color:var(--muted);font-size:14px}
+    .card{background:linear-gradient(145deg,#202c26,#19221e);border:1px solid #35443b;border-radius:var(--radius);padding:19px;margin:14px 0;box-shadow:0 14px 35px #0002}.card h3{margin:0 0 15px;font:600 19px Georgia,serif}.field{margin:14px 0}.field label{display:block;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.06em;margin-bottom:7px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    select,input,textarea{width:100%;border:1px solid var(--line);background:#121a16;color:var(--text);border-radius:12px;padding:13px;font:inherit;outline:none}select:focus,input:focus,textarea:focus{border-color:var(--accent)}input[type=range]{padding:0;accent-color:var(--accent)}.seg{display:flex;flex-wrap:wrap;gap:7px}.seg button{border:1px solid var(--line);background:#141d18;color:var(--muted);border-radius:999px;padding:9px 12px;font-size:12px}.seg button.active{background:#d4a875;color:#1c241f;border-color:#d4a875;font-weight:800}
+    .primary{width:100%;border:0;border-radius:14px;padding:15px;background:linear-gradient(110deg,#e1bc8d,#c18e5c);color:#1d241f;font-weight:800;font-size:15px;margin-top:8px;box-shadow:0 8px 22px #0003}.secondary{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:12px;padding:10px 13px;font-weight:650}
+    .result{display:none}.result.show{display:block}.recipe-top{display:flex;justify-content:space-between;align-items:start;gap:12px}.recipe-top h3{font-size:23px;margin:0 0 5px}.recipe-top p{color:var(--muted);font-size:13px;margin:0}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:18px 0}.metric{background:#111a15;border:1px solid #2e3b33;border-radius:15px;padding:13px}.metric small{display:block;color:var(--muted);font-size:10px;letter-spacing:.1em;font-weight:800}.metric strong{display:block;font:600 28px Georgia,serif;margin-top:3px}.metric span{font-size:11px;color:var(--muted)}.notice{background:#2c3026;border-left:3px solid var(--accent);padding:11px 13px;border-radius:8px;color:#e8ddca;font-size:12px;margin:13px 0}.steps{padding:0;list-style:none;counter-reset:step}.steps li{counter-increment:step;display:grid;grid-template-columns:28px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid #304037;font-size:14px}.steps li:before{content:counter(step);width:25px;height:25px;border-radius:50%;background:#39483e;color:var(--accent2);display:grid;place-items:center;font-size:12px;font-weight:800}.steps li:last-child{border:0}.step-title{font-weight:750}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.history-item{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:13px}.history-item:last-child{border:0}.tabs{display:flex;gap:8px;margin:22px 0 15px}.tab{flex:1;background:transparent;border:1px solid var(--line);color:var(--muted);padding:11px;border-radius:12px;font-weight:700}.tab.active{background:#28372e;color:var(--accent2);border-color:#617665}.panel{display:none}.panel.active{display:block}.footer{text-align:center;color:#738278;font-size:11px;padding:20px 0}.range-value{color:var(--accent2);font-weight:800}.hidden{display:none!important}
+    @media(min-width:620px){.metrics{grid-template-columns:repeat(4,1fr)}.app{padding-left:28px;padding-right:28px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><div class="logo">☕</div><div><div class="eyebrow">YOUR PERSONAL BREW GUIDE</div><h1>Coffee Companion</h1></div></div>
+    <div class="pill">BETA · 01</div>
+  </header>
+  <section class="intro"><h2>Dobrá káva.<br><i>Po tvém.</i></h2><p>Vyber kávu a množství. Já navrhnu metodu, recept i nastavení tvého Timemore.</p></section>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="brew">Připravit kávu</button>
+    <button class="tab" data-tab="gear">Moje vybavení</button>
+    <button class="tab" data-tab="history">Historie</button>
+  </nav>
+
+  <section class="panel active" id="brew">
+    <div class="card">
+      <h3>Co máš dnes chuť připravit?</h3>
+      <div class="field"><label>OBJEM HOTOVÉHO NÁPOJE</label><div class="grid"><input id="volume" type="number" min="80" max="1200" step="10" value="250"><select id="volumeUnit"><option value="ml">ml</option><option value="g">g</option></select></div></div>
+      <div class="field"><label>DRUH KÁVY / PRAŽENÍ</label><div class="seg" id="roast"><button data-value="light" class="active">Světlá</button><button data-value="medium">Střední</button><button data-value="dark">Tmavá</button></div></div>
+      <div class="field"><label>CHARAKTER, KTERÝ CHCEŠ</label><div class="seg" id="taste"><button data-value="balanced" class="active">Vyvážená</button><button data-value="sweet">Sladší</button><button data-value="bright">Výraznější / ovocná</button><button data-value="strong">Silnější</button></div></div>
+      <div class="field"><label>METODA PŘÍPRAVY</label><select id="method"><option value="auto">Vyber za mě – nejlepší pro tento objem</option><option value="v60">Hario V60</option><option value="moccamaster">Moccamaster</option><option value="moka">Moka konvička</option><option value="vacuum">Vacuum pot</option><option value="chemex">Chemex</option><option value="kalita">Kalita</option><option value="aeropress">AeroPress</option></select></div>
+      <div class="field"><label>JAKOU KÁVU POUŽÍVÁŠ? <span class="tiny">(nepovinné)</span></label><input id="coffee" placeholder="Např. Etiopie Guji, natural, pražírna..."></div>
+      <button class="primary" id="make">Navrhnout recept ↗</button>
+    </div>
+    <div class="card result" id="result" aria-live="polite">
+      <div class="recipe-top"><div><div class="eyebrow">TVŮJ DNEŠNÍ RECEPT</div><h3 id="recipeName">V60 · Balanced</h3><p id="recipeDesc">Promyšlený recept pro tvé vybavení.</p></div><div class="pill">C3S MAX</div></div>
+      <div class="metrics">
+        <div class="metric"><small>KÁVA</small><strong id="coffeeDose">15 g</strong><span>čerstvě namlít</span></div>
+        <div class="metric"><small>VODA</small><strong id="waterDose">250 g</strong><span>celkem</span></div>
+        <div class="metric"><small>MLÝNEK</small><strong id="grind">18</strong><span>orientační kliky od nuly</span></div>
+        <div class="metric"><small>TEPLOTA</small><strong id="temp">94 °C</strong><span id="time">2:45–3:15 min</span></div>
+      </div>
+      <div class="notice" id="tip"></div>
+      <h3>Postup přípravy</h3><ol class="steps" id="steps"></ol>
+      <div class="actions"><button class="secondary" id="save">Uložit hodnocení</button><button class="secondary" id="copy">Kopírovat recept</button></div>
+    </div>
+  </section>
+
+  <section class="panel" id="gear">
+    <div class="card"><h3>Tvoje kávová výbava</h3><p class="muted" style="font-size:13px">Recepty počítají s vybavením, které máš doma. U metod s omezenou kapacitou tě aplikace upozorní na vhodnější alternativu.</p>
+      <div id="gearList"></div>
+      <div class="notice">Mlýnek: Timemore Chestnut C3S Max. Kliky jsou výchozí orientační nastavení; skutečný bod nula a kusová tolerance se mohou lišit.</div>
+    </div>
+    <div class="card"><h3>Kalibrace mlýnku</h3><p class="muted" style="font-size:13px">Počty kliků jsou od úplného dotažení kamenů (bez násilného dotahování). Pokud má tvůj mlýnek jiný bod nula, uprav si korekci.</p>
+      <div class="field"><label>KOREKCE TVÉHO MLÝNKU: <span class="range-value" id="offsetLabel">0 kliků</span></label><input type="range" min="-4" max="4" step="1" value="0" id="offset"></div>
+      <p class="tiny">Korekce se přičítá k doporučenému nastavení ve všech receptech.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="history">
+    <div class="card"><h3>Tvoje kávová kronika</h3><p class="muted" style="font-size:13px">Uložené přípravy zůstávají v tomto zařízení.</p><div id="historyList"><p class="tiny">Zatím tu nic není. Uvař první kávu!</p></div><button class="secondary" id="clearHistory">Vymazat historii</button></div>
+  </section>
+  <div class="footer">COFFEE COMPANION · Verze 0.1 · Recepty jsou výchozí bod, chuť rozhoduje.</div>
+</div>
+<script>
+const gear=[
+ ["Moccamaster","Automatický překapávač","250–1 000 ml"],
+ ["Hario V60","Ruční pour-over","1–2 šálky"],
+ ["Moka konvička","Tlaková příprava","Podle velikosti koše"],
+ ["Vacuum pot","Vakuová / immersion metoda","Podle nádoby"],
+ ["Chemex","Čistý pour-over","3–6 šálků"],
+ ["Kalita","Ploché dno, pour-over","1–2 šálky"],
+ ["AeroPress","Tlaková immersion metoda","1 porce"],
+ ["Timemore Chestnut C3S Max","Ruční mlýnek","Nastavení v kliknutích"]
+];
+const methods={
+ v60:{name:"Hario V60",ratio:16.5,grind:18,temp:94,time:"2:45–3:15 min",capacity:500,desc:"Čistý, aromatický šálek s kontrolou nad extrakcí.",steps:["Propláchni papírový filtr horkou vodou a vodu vylij.","Nasyp kávu, lehce srovnej lůžko a spusť čas.","Zalej přibližně 2–3× hmotnost kávy (blooming). Jemně promíchej a počkej 30–45 s.","Dolévej krouživě ve 2–3 dávkách do cílové hmotnosti vody.","Nech dokapat. Cílový čas přibližně 2:45–3:15. Jemně zakruž dripperem."]},
+ moccamaster:{name:"Moccamaster",ratio:60,grind:22,temp:93,time:"4–6 min",capacity:1000,desc:"Vyvážený batch brew bez zbytečné složitosti.",steps:["Vlož papírový filtr a propláchni jej, pokud to konstrukce dovolí.","Nasyp kávu do košíku a srovnej ji do rovnoměrné vrstvy.","Nalij do nádržky odměřené množství čerstvé vody.","Spusť překapávání. U menší dávky zkontroluj, že je košík správně nastavený.","Po dovaření kávu promíchej v konvici, aby se sjednotila koncentrace."]},
+ moka:{name:"Moka konvička",ratio:10,grind:9,temp:0,time:"4–6 min",capacity:300,desc:"Koncentrovaná káva; dávku určuje hlavně velikost koše.",steps:["Do spodní nádoby nalij horkou vodu po úroveň ventilu (ne přes něj).","Košík naplň kávou po okraj a zarovnej. Kávu neutlačuj.","Sešroubuj konvičku, použij utěrku a dej na nízký až střední plamen.","Jakmile káva začne téct a zesvětlovat, stáhni z ohně; konec extrakce můžeš zchladit dnem konvičky.","Před servírováním promíchej obsah horní nádoby."]},
+ vacuum:{name:"Vacuum pot",ratio:15,grind:20,temp:94,time:"3:00–4:00 min",capacity:600,desc:"Jemná a plná extrakce s výraznou aromatikou.",steps:["Do spodní nádoby nalij předehřátou vodu a sestav filtr podle návodu.","Zapni zdroj tepla a nech vodu vystoupat do horní nádoby.","Přidej kávu, jemně promíchej a spusť čas extrakce.","Po 60–90 sekundách jemně promíchej a odeber teplo.","Nech kávu přefiltrovat zpět do spodní nádoby; podávej po ustálení."]},
+ chemex:{name:"Chemex",ratio:16,grind:25,temp:94,time:"4:00–5:00 min",capacity:900,desc:"Hladký, čistý šálek s lehčím tělem.",steps:["Vlož silnější Chemex filtr tak, aby třívrstvá část směřovala k výlevce, a propláchni.","Nasyp kávu a srovnej lůžko.","Proveď blooming po dobu 40–45 sekund.","Dolévej pomalu a rovnoměrně v několika dávkách; nelij přímo na stěny filtru.","Po dokapání vyjmi filtr, kávu v Chemexu promíchej a servíruj."]},
+ kalita:{name:"Kalita Wave",ratio:16,grind:20,temp:93,time:"3:00–3:45 min",capacity:500,desc:"Sladký a konzistentní šálek díky plochému dnu.",steps:["Vlož Wave filtr a důkladně jej propláchni.","Nasyp kávu a srovnej ji do roviny.","Zalej bloomingem na 30–45 sekund.","Dolévej ve 2–3 pulzech, vždy nech hladinu částečně klesnout.","Nech dokapat a lehce zakruž dripperem."]},
+ aeropress:{name:"AeroPress",ratio:15,grind:14,temp:90,time:"2:00–2:30 min",capacity:300,desc:"Plnější a sladší šálek; snadno opakovatelný recept.",steps:["Vlož filtr do víčka a propláchni jej horkou vodou.","Nasyp kávu do komory a přidej vodu.","Promíchej 5–8 sekund a nasaď píst, aby se omezilo odkapávání.","Nech louhovat přibližně 1:30 min, poté pomalu stlačuj 20–30 sekund.","Dolij vodou podle chuti, pokud chceš lehčí výsledný šálek."]}
+};
+let roast="light",taste="balanced",current=null;
+const $=id=>document.getElementById(id);
+function chooseMethod(volume){
+ const v=Number(volume);
+ if(v<=250)return "aeropress";
+ if(v<=350)return "v60";
+ if(v<=500)return "kalita";
+ if(v<=700)return "vacuum";
+ return "moccamaster";
+}
+function generate(){
+ let volume=Math.max(80,Math.min(1200,Number($("volume").value)||250));
+ let method=$("method").value==="auto"?chooseMethod(volume):$("method").value;
+ const m=methods[method];
+ let ratio=m.ratio;
+ if(taste==="strong")ratio*=.92;
+ if(taste==="sweet")ratio*=1.02;
+ if(taste==="bright")ratio*=1.04;
+ if(roast==="light")ratio*=1.02;
+ if(roast==="dark")ratio*=.97;
+ let water=volume;
+ let dose=method==="moka"?Math.max(12,Math.round(volume/ratio)):Math.round(water/ratio*10)/10;
+ let grind=m.grind + (roast==="light"?-1:roast==="dark"?1:0) + (taste==="bright"?-1:taste==="sweet"?1:0) + Number($("offset").value);
+ let temp=m.temp || (roast==="dark"?90:roast==="light"?95:93);
+ let warning="";
+ if(volume>m.capacity)warning=`Zadaný objem je nad běžnou kapacitou metody (${m.capacity} ml). Zvaž rozdělení na více dávek nebo jinou metodu.`;
+ if(method==="moka")warning="U moka konvičky je rozhodující velikost košíku: dávku kávy naplň po okraj bez pěchování. Výpočet dávky je pouze orientační.";
+ if(method==="moccamaster"&&volume<250)warning="Moccamaster může mít při tak malé dávce méně konzistentní extrakci. Pokud můžeš, zvaž V60 nebo AeroPress.";
+ if($("coffee").value.trim())warning+=(warning?" ":"")+`Káva: ${$("coffee").value.trim()}. Uprav recept podle chuti po první přípravě.`;
+ $("recipeName").textContent=m.name+" · "+({balanced:"Vyvážený",sweet:"Sladší",bright:"Jiskrnější",strong:"Výraznější"}[taste]);
+ $("recipeDesc").textContent=m.desc;
+ $("coffeeDose").textContent=dose.toFixed(1).replace(".0","")+" g";
+ $("waterDose").textContent=Math.round(water)+" g";
+ $("grind").textContent=grind+" kliků";
+ $("temp").textContent=temp+" °C";
+ $("time").textContent=m.time;
+ $("tip").textContent=warning||"Začni tímto nastavením. Pokud je káva kyselá a nedostatečně sladká, zkus jemnější mletí nebo vyšší teplotu. Pokud je hořká a svíravá, zkus hrubší mletí.";
+ $("steps").innerHTML=m.steps.map(s=>"<li><span>"+s+"</span></li>").join("");
+ current={date:new Date().toISOString(),method:m.name,methodKey:method,volume,dose,water,grind,temp,time:m.time,coffee:$("coffee").value.trim(),roast,taste,steps:m.steps,tip:$("tip").textContent};
+ $("result").classList.add("show");
+ $("result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function getHistory(){try{return JSON.parse(localStorage.getItem("cc-history")||"[]")}catch(e){return []}}
+function renderHistory(){
+ const h=getHistory();
+ $("historyList").innerHTML=h.length?h.map((x,i)=>`<div class="history-item"><div><b>${x.method}</b><br><span class="tiny">${new Date(x.date).toLocaleDateString("cs-CZ")} · ${x.volume} ml · ${x.dose} g kávy</span></div><button class="secondary" data-del="${i}">Smazat</button></div>`).join(""):'<p class="tiny">Zatím tu nic není. Uvař první kávu!</p>';
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{let a=getHistory();a.splice(Number(b.dataset.del),1);localStorage.setItem("cc-history",JSON.stringify(a));renderHistory()});
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));if(b.dataset.tab==="history")renderHistory()});
+document.querySelectorAll("#roast button").forEach(b=>b.onclick=()=>{roast=b.dataset.value;document.querySelectorAll("#roast button").forEach(x=>x.classList.toggle("active",x===b))});
+document.querySelectorAll("#taste button").forEach(b=>b.onclick=()=>{taste=b.dataset.value;document.querySelectorAll("#taste button").forEach(x=>x.classList.toggle("active",x===b))});
+$("make").onclick=generate;
+$("save").onclick=()=>{if(!current)return;let rating=prompt("Jaká byla káva? (1–5, případně krátká poznámka)","5");if(rating===null)return;current.rating=rating;let h=getHistory();h.unshift(current);localStorage.setItem("cc-history",JSON.stringify(h.slice(0,50)));alert("Příprava uložena do historie.")};
+$("copy").onclick=()=>{if(!current)return;let s=`${current.method}\nKáva: ${current.dose} g · voda: ${current.water} g\nTimemore C3S Max: ${current.grind} kliků\nTeplota: ${current.temp} °C · čas: ${current.time}\n\n${current.steps.map((x,i)=>(i+1)+". "+x).join("\n")}`;navigator.clipboard?.writeText(s).then(()=>alert("Recept zkopírován."),()=>alert(s))};
+$("offset").oninput=()=>{$("offsetLabel").textContent=$("offset").value+" kliků"};
+$("clearHistory").onclick=()=>{if(confirm("Opravdu vymazat celou historii?")){localStorage.removeItem("cc-history");renderHistory()}};
+$("gearList").innerHTML=gear.map(x=>`<div class="history-item"><div><b>${x[0]}</b><br><span class="tiny">${x[1]}</span></div><span class="tiny">${x[2]}</span></div>`).join("");
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
